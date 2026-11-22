@@ -216,9 +216,9 @@ function savedStateValidQ(
 
 export function init({useSaved}: {useSaved: boolean}): GameState {
   if (useSaved) {
-    const savedState = getFromStorage<unknown>(SAVED_STATE_KEY);
+    const savedState = getFromStorage(SAVED_STATE_KEY, savedStateValidQ);
 
-    if (savedStateValidQ(savedState)) {
+    if (savedState != null) {
       return {...savedState, resumedFromSaved: true};
     }
   }

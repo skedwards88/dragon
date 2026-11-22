@@ -48,11 +48,21 @@ export default function App(): React.JSX.Element {
   );
 
   const [showMap, setShowMap] = React.useState(() => {
-    return getFromStorage<boolean>("dragonHeroShowMap") ?? true;
+    return (
+      getFromStorage(
+        "dragonHeroShowMap",
+        (input) => typeof input === "boolean",
+      ) ?? true
+    );
   });
 
   const [showPhoto, setShowPhoto] = React.useState(() => {
-    return getFromStorage<boolean>("dragonHeroShowPhoto") ?? true;
+    return (
+      getFromStorage(
+        "dragonHeroShowPhoto",
+        (input) => typeof input === "boolean",
+      ) ?? true
+    );
   });
 
   React.useEffect(() => {
