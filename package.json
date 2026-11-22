@@ -3,7 +3,7 @@
   "displayName": "Dragon Hero",
   "version": "2.0.39",
   "description": "",
-  "main": "index.js",
+  "main": "index.tsx",
   "scripts": {
     "test": "jest",
     "compressImages": "for FILE in src/images/background_images_raw/*; do cwebp -q 75 $FILE -o src/images/background_images/$(basename $FILE '.png').webp ; done",
