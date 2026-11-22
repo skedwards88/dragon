@@ -94,9 +94,7 @@ export function reducer(
 
       if (description === "") {
         description = `You now have ${
-          ["a", "e", "i", "o", "u"].includes(
-            items[item].getDescription(currentGameState)[0].toLowerCase(),
-          )
+          /^[aeiouAEIOU]/i.test(items[item].getDescription(currentGameState))
             ? "an"
             : "a"
         } ${items[item].getDescription(currentGameState)}.`;

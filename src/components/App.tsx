@@ -30,7 +30,7 @@ export type DisplayState =
   | "installOverview"
   | "pwaInstall";
 
-function App(): React.JSX.Element {
+export default function App(): React.JSX.Element {
   const {userId, sessionId} = useMetadataContext();
 
   // This must live at the top level component, not in InstallOverview where it is used, since the InstallOverview is not rendered initially and therefore misses its chance to attach the listeners
@@ -202,19 +202,10 @@ function App(): React.JSX.Element {
         />
       );
 
-    default:
-      return (
-        <Location
-          gameState={gameState}
-          dispatchGameState={dispatchGameState}
-          setCurrentDisplay={setCurrentDisplay}
-          showMap={showMap}
-          setShowMap={setShowMap}
-          showPhoto={showPhoto}
-          setShowPhoto={setShowPhoto}
-        />
-      );
+    default: {
+      const exhaustiveCheck: never = currentDisplay;
+
+      throw new Error(`Invalid display type ${String(exhaustiveCheck)}`);
+    }
   }
 }
-
-export default App;

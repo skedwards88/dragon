@@ -503,7 +503,7 @@ describe("reducer", () => {
 
     let keyEvents = inferKeyEvents(originalState1, newState1);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("clothesPoopy");
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("clothesPoopy");
 
     expect(newState1.naked).toBe(true);
     expect(newState1.itemLocations.inventory).toStrictEqual(
@@ -564,7 +564,7 @@ describe("reducer", () => {
 
     let keyEvents = inferKeyEvents(input1, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("clothesWashed");
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("clothesWashed");
 
     expect(output.naked).toBe(true);
     expect(output.itemLocations.inventory).toStrictEqual(
@@ -594,7 +594,7 @@ describe("reducer", () => {
     expect(output.clothesPoopy).toBe(false);
     keyEvents = inferKeyEvents(input2, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("clothesWashed");
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("clothesWashed");
 
     expect(output.naked).toBe(true);
     expect(output.itemLocations.inventory).toStrictEqual(
@@ -624,7 +624,7 @@ describe("reducer", () => {
 
     keyEvents = inferKeyEvents(input1, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("clothesWashed");
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("clothesWashed");
 
     expect(output.naked).toBe(true);
     expect(output.itemLocations.inventory).toStrictEqual(
@@ -654,7 +654,7 @@ describe("reducer", () => {
 
     keyEvents = inferKeyEvents(input1, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("clothesWashed");
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("clothesWashed");
 
     expect(output.naked).toBe(true);
     expect(output.itemLocations.inventory).toStrictEqual(
@@ -1573,7 +1573,7 @@ describe("reducer", () => {
 
     const keyEvents = inferKeyEvents(input1, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("handkerchiefDamp");
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("handkerchiefDamp");
   });
 
   test("Giving the handkerchief to youth once increases reputation and gives plot details. Giving again does nothing.", () => {
@@ -1849,7 +1849,7 @@ describe("reducer", () => {
 
     const keyEvents = inferKeyEvents(input, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("dragonDead");
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("dragonDead");
 
     expect(output.reputation).toStrictEqual(newGameState.reputation + 2);
   });
@@ -3544,7 +3544,7 @@ describe("reducer", () => {
 
     let keyEvents = inferKeyEvents(input, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("firstCourtyardEntry");
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("firstCourtyardEntry");
 
     const input2 = output;
     output = reducer(input2, {
@@ -3845,9 +3845,9 @@ describe("reducer", () => {
 
     const keyEvents = inferKeyEvents(input, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("savedBaby");
-    expect(keyEvents[0].eventInfo["throughWindow"]).toBe(true);
-    expect(keyEvents[0].eventInfo["woreDampMask"]).toBe(true);
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("savedBaby");
+    expect(keyEvents[0]?.eventInfo["throughWindow"]).toBe(true);
+    expect(keyEvents[0]?.eventInfo["woreDampMask"]).toBe(true);
   });
 
   test("Exiting the lawn does not put out the fire if the baby was not saved", () => {
@@ -4074,9 +4074,9 @@ describe("reducer", () => {
     expect(output.reputation).toStrictEqual(newGameState.reputation - 1);
     const keyEvents = inferKeyEvents(input, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("completed_game");
-    expect(keyEvents[0].eventInfo["gold"]).toBe(110);
-    expect(keyEvents[0].eventInfo["reputation"]).toBe(
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("completed_game");
+    expect(keyEvents[0]?.eventInfo["gold"]).toBe(110);
+    expect(keyEvents[0]?.eventInfo["reputation"]).toBe(
       newGameState.reputation - 1,
     );
   });
@@ -4101,9 +4101,9 @@ describe("reducer", () => {
     expect(output.reputation).toStrictEqual(newGameState.reputation - 1);
     const keyEvents = inferKeyEvents(input, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("completed_game");
-    expect(keyEvents[0].eventInfo["gold"]).toBe(110);
-    expect(keyEvents[0].eventInfo["reputation"]).toBe(
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("completed_game");
+    expect(keyEvents[0]?.eventInfo["gold"]).toBe(110);
+    expect(keyEvents[0]?.eventInfo["reputation"]).toBe(
       newGameState.reputation - 1,
     );
   });
@@ -4128,9 +4128,9 @@ describe("reducer", () => {
     expect(output.reputation).toStrictEqual(newGameState.reputation - 1);
     const keyEvents = inferKeyEvents(input, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("completed_game");
-    expect(keyEvents[0].eventInfo["gold"]).toBe(110);
-    expect(keyEvents[0].eventInfo["reputation"]).toBe(
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("completed_game");
+    expect(keyEvents[0]?.eventInfo["gold"]).toBe(110);
+    expect(keyEvents[0]?.eventInfo["reputation"]).toBe(
       newGameState.reputation - 1,
     );
   });
@@ -4156,9 +4156,9 @@ describe("reducer", () => {
     expect(output.reputation).toStrictEqual(newGameState.reputation + 1);
     const keyEvents = inferKeyEvents(input, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("completed_game");
-    expect(keyEvents[0].eventInfo["gold"]).toBe(110);
-    expect(keyEvents[0].eventInfo["reputation"]).toBe(
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("completed_game");
+    expect(keyEvents[0]?.eventInfo["gold"]).toBe(110);
+    expect(keyEvents[0]?.eventInfo["reputation"]).toBe(
       newGameState.reputation + 1,
     );
   });
@@ -4733,7 +4733,7 @@ describe("reducer", () => {
     expect(output.dragonPoisoned).toBe(true);
     const keyEvents = inferKeyEvents(input, output);
     expect(keyEvents).toHaveLength(1);
-    expect(keyEvents[0].eventInfo.milestone).toBe("dragonPoisoned");
+    expect(keyEvents[0]?.eventInfo.milestone).toBe("dragonPoisoned");
 
     expect(output.locationConsequenceText).toMatchInlineSnapshot(`""`);
   });
